@@ -12,7 +12,6 @@ export default function CartPage() {
   const { cart, updateQuantity, removeFromCart, totalPrice, shippingFee } = useCart();
 
   const [fullName, setFullName] = useState("");
-  const [tcNo, setTcNo] = useState("");
   const [selectedCity, setSelectedCity] = useState("");
   const [selectedDistrict, setSelectedDistrict] = useState("");
   const [building, setBuilding] = useState("");
@@ -24,15 +23,11 @@ export default function CartPage() {
     : [];
 
   const handleOrder = () => {
-    if (!fullName || !tcNo || !selectedCity || !selectedDistrict || !address) {
+    if (!fullName.trim() || !selectedCity || !selectedDistrict || !address.trim()) {
       setError("Lütfen tüm kargo bilgilerini doldurun!");
       return;
     }
-    if (tcNo.length !== 11 || !/^\d+$/.test(tcNo)) {
-      setError("Geçerli bir T.C. kimlik numarası girin (11 hane).");
-      return;
-    }
-    if (address.length < 10) {
+    if (address.trim().length < 10) {
       setError("Adres bilgisi çok kısa.");
       return;
     }
@@ -49,7 +44,7 @@ export default function CartPage() {
       })
       .join("\n");
 
-    const fullAddress = [selectedCity, selectedDistrict, building, address].filter(Boolean).join(" / ");
+    const fullAddress = [selectedCity, selectedDistrict, building.trim(), address.trim()].filter(Boolean).join(" / ");
 
     const message =
       `Merhaba, sipariş vermek istiyorum:\n\n` +
@@ -64,7 +59,7 @@ export default function CartPage() {
       `Adı Soyadı: ${fullName}\n` +
       `Adres: ${fullAddress}`;
 
-    window.open(`https://wa.me/905374835469?text=${encodeURIComponent(message)}`, "_blank");
+    window.open(`https://wa.me/905374835469?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   };
 
   if (cart.length === 0) {
