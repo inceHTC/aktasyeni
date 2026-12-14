@@ -155,7 +155,7 @@ export default function AdminPage() {
 
   const openEdit = (p) => {
     setEditingId(p.id);
-    setForm({ ...p, image: p.image });
+    setForm({ ...EMPTY_FORM, ...p, unit: p.unit ?? EMPTY_FORM.unit, image: p.image ?? "" });
     setPreview(p.image || "");
     setFormError("");
     setModalOpen(true);
@@ -192,7 +192,7 @@ export default function AdminPage() {
         price: Number(form.price),
         newPrice: form.newPrice ? Number(form.newPrice) : 0,
         weight: Number(form.weight),
-        unit: form.unit,
+        unit: form.unit ?? EMPTY_FORM.unit,
         category: form.category,
         inStock: Boolean(form.inStock),
         featured: Boolean(form.featured),
