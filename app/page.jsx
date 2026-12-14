@@ -52,7 +52,7 @@ export default function HomePage() {
   const { products, loaded } = useProducts();
 
   const loading = !loaded;
-  const featured = products.filter((p) => p.featured).slice(0, 8);
+  const featured = products.filter((p) => p.featured).slice(0, 12);
   const campaigns = products.filter((p) => p.isCampaign).slice(0, 4);
 
   return (
