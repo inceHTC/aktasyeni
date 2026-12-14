@@ -1,7 +1,7 @@
 "use client";
 
 import { use } from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useProducts } from "@/context/ProductsContext";
@@ -15,6 +15,10 @@ export default function ProductDetailClient({ params }) {
   const { products, loaded } = useProducts();
   const { addToCart } = useCart();
   const [added, setAdded] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [id]);
 
   const product = products.find((p) => p.id === id) ?? null;
   const related = product
