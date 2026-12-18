@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useProducts } from "@/context/ProductsContext";
+import { useMemo } from "react";
 import ProductCard from "@/components/ProductCard";
 import CategoryCard from "@/components/CategoryCard";
 import { FaCheese, FaWineBottle, FaWhatsapp } from "react-icons/fa";
@@ -33,8 +34,8 @@ const promises = [
   },
   {
     icon: <ShieldCheck size={22} />,
-    title: "Hijyenik Üretim",
-    desc: "Gıda güvenliği standartlarına uygun ekipman ve süreçler.",
+    title: "Gıda Güvenliği",
+    desc: "Ürünlerimizi hijyen kurallarına uygun koşullarda müşterilerimize sunuyoruz.",
   },
   {
     icon: <Award size={22} />,
@@ -44,7 +45,7 @@ const promises = [
   {
     icon: <MapPin size={22} />,
     title: "Biga'dan Direkt",
-    desc: "Üreticiden sofranıza, aracısız ve taze.",
+    desc: "Üreticiden temin edilip, sofranıza aracısız ve taze gönderim.",
   },
 ];
 
@@ -52,8 +53,26 @@ export default function HomePage() {
   const { products, loaded } = useProducts();
 
   const loading = !loaded;
-  const featured = products.filter((p) => p.featured).slice(0, 12);
-  const campaigns = products.filter((p) => p.isCampaign).slice(0, 4);
+  const featured = useMemo(() => {
+    const items = products.filter((p) => p.featured);
+
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+
+    return items.slice(0, 12);
+  }, [products]);
+  const campaigns = useMemo(() => {
+    const items = products.filter((p) => p.isCampaign);
+
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+
+    return items.slice(0, 8);
+  }, [products]);
 
   return (
     <>
@@ -85,7 +104,7 @@ export default function HomePage() {
           </h1>
           <p className="mb-8 leading-relaxed" style={{ color: "rgba(255,255,255,0.6)", fontSize: "1rem", maxWidth: "420px" }}>
             Çanakkale Biga&apos;dan özenle seçilmiş peynir, zeytin, zeytinyağı ve daha fazlası.
-            Üreticiden sofranıza, taze ve katkısız.
+            Aktaş güvencesiyle sofranıza, taze ve katkısız.
           </p>
           <div className="flex gap-3 flex-wrap">
             <Link
@@ -230,11 +249,11 @@ export default function HomePage() {
               </h2>
             </div>
             <Link
-              href="/products"
+              href="/products?featured=true"
               className="text-sm font-semibold hidden sm:block"
               style={{ color: "#1A1A1A", borderBottom: "1px solid #1A1A1A", paddingBottom: "2px" }}
             >
-              Tümünü Gör →
+              Tüm Öne Çıkanlar →
             </Link>
           </div>
           {loading ? (
@@ -252,11 +271,11 @@ export default function HomePage() {
           )}
           <div className="text-center mt-8 sm:hidden">
             <Link
-              href="/products"
+              href="/products?featured=true"
               className="inline-block px-6 py-3 rounded-xl text-sm font-semibold border"
               style={{ borderColor: "#1A1A1A", color: "#1A1A1A" }}
             >
-              Tüm Ürünler →
+              Tüm Öne Çıkanlar →
             </Link>
           </div>
         </div>

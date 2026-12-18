@@ -9,7 +9,7 @@ const values = [
   { icon: <FaIndustry size={26} />, title: "Özenle Seçilen Ürünler", desc: "Peynir, zeytin, zeytinyağı, tereyağı ve diğer yöresel ürünlerimizi kalite ve lezzet anlayışımıza göre özenle seçiyoruz." },
   { icon: <FaLeaf size={26} />, title: "Doğal & Katkısız", desc: "Hiçbir ürünümüzde yapay katkı maddesi, koruyucu veya renklendirici kullanılmaz. Sadece doğal hammadde." },
   { icon: <FaCertificate size={26} />, title: "Kalite Güvencesi", desc: "Her üretim partisi gıda güvenliği standartlarına uygundur. Kalitemizden ödün vermeyiz." },
-  { icon: <FaHandshake size={26} />, title: "Doğrudan Satış", desc: "Üreticiden tüketiciye — aracısız satış sayesinde hem taze hem uygun fiyatlı ürünler kapınıza ulaşır." },
+  { icon: <FaHandshake size={26} />, title: "Doğrudan Satış", desc: "Üreticiden temin edilip tüketiciye — aracısız satış sayesinde hem taze hem uygun fiyatlı ürünler kapınıza ulaşır." },
 ];
 
 const milestones = [
@@ -30,7 +30,7 @@ export default function AboutPage() {
             <span style={{ color: "#C9963F" }}>Hakkımızda</span>
           </nav>
           <h1 className="text-2xl font-bold text-white" style={{ fontFamily: "'Playfair Display', serif" }}>Hakkımızda</h1>
-          <p className="text-sm mt-1" style={{ color: "rgba(255,255,255,0.5)" }}>{"30 yılı aşkın deneyimle Biga'nın köklü üreticisi"}</p>
+          <p className="text-sm mt-1" style={{ color: "rgba(255,255,255,0.5)" }}>{"30 yılı aşkın deneyimle Biga'nın köklü işletmesi"}</p>
         </div>
       </div>
 

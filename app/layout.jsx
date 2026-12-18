@@ -11,7 +11,7 @@ export const metadata = {
     template: "%s | Aktaş Peynircilik",
   },
   description:
-    "Aktaş Peynircilik — 30 yıllık köklü peynirci, Biga Çanakkale'den Türkiye'nin 81 iline kargo. Online peynir, Ezine peyniri, zeytin, zeytinyağı, tereyağı ve şarküteri siparişi verin. Üreticiden kapınıza, katkısız ve taze.",
+    "Aktaş Peynircilik — 30 yıllık köklü peynirci, Biga Çanakkale'den Türkiye'nin 81 iline kargo. Online peynir, Ezine peyniri, zeytin, zeytinyağı, tereyağı ve şarküteri siparişi verin. Biga'dan kapınıza, katkısız ve taze.",
   keywords: [
     "online peynir satışı",
     "peynir online sipariş",
@@ -38,7 +38,7 @@ export const metadata = {
     "doğal gıda",
     "Türkiye geneli kargo",
     "81 ile kargo",
-    "üreticiden peynir",
+    "üreticiden sucuk",
     "peynirci",
     "İstanbul peynir kargo",
     "Ankara peynir kargo",
@@ -58,7 +58,7 @@ export const metadata = {
   openGraph: {
     title: "Aktaş Peynircilik | Online Peynir, Zeytin, Zeytinyağı",
     description:
-      "30 yıllık köklü peynirci — Biga Çanakkale'den Türkiye'nin 81 iline kargo. Ezine peyniri, zeytin, zeytinyağı ve daha fazlası. Üreticiden sofranıza.",
+      "30 yıllık köklü peynirci — Biga Çanakkale'den Türkiye'nin 81 iline kargo. Ezine peyniri, zeytin, zeytinyağı ve daha fazlası. Aktaş güvencesiyle sofranıza.",
     url: "https://www.aktaspeynirbiga.com.tr",
     siteName: "Aktaş Peynircilik",
     locale: "tr_TR",
@@ -98,7 +98,7 @@ const localBusinessSchema = {
   name: "Aktaş Peynircilik",
   alternateName: "Aktaş Peynir Biga",
   description:
-    "30 yılı aşkın süredir Biga, Çanakkale'de faaliyet gösteren Aktaş Peynircilik; doğal peynir, zeytin, zeytinyağı, tereyağı ve şarküteri ürünlerini üreticiden Türkiye'nin her iline kargo ile ulaştırmaktadır.",
+    "30 yılı aşkın süredir Biga, Çanakkale'de faaliyet gösteren Aktaş Peynircilik; doğal peynir, zeytin, zeytinyağı, tereyağı ve şarküteri ürünlerini Türkiye'nin her iline kargo ile ulaştırmaktadır.",
   url: "https://www.aktaspeynirbiga.com.tr",
   logo: "https://www.aktaspeynirbiga.com.tr/favicon.png",
   image: "https://www.aktaspeynirbiga.com.tr/assets/img/heroalt.jpg",

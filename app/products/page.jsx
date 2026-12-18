@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { useProducts } from "@/context/ProductsContext";
 import ProductCard from "@/components/ProductCard";
 import { useState } from "react";
@@ -18,7 +20,9 @@ const CATEGORY_LABELS = {
 
 const normalizeSlug = (s) => s?.replace(/-/g, "").toLowerCase();
 
-export default function ProductsPage() {
+function ProductsPageContent() {
+  const searchParams = useSearchParams();
+  const featuredOnly = searchParams.get("featured") === "true";
   const { products, loaded } = useProducts();
   const [category, setCategory] = useState("all");
   const [search, setSearch] = useState("");
@@ -31,7 +35,7 @@ export default function ProductsPage() {
         ? catNorm === "kurugida" || catNorm === "bal"
         : catNorm === normalizeSlug(category));
     const matchSearch = p.name?.toLowerCase().includes(search.toLowerCase());
-    return matchCat && matchSearch;
+    return (!featuredOnly || p.featured) && matchCat && matchSearch;
   });
 
   return (
@@ -43,12 +47,12 @@ export default function ProductsPage() {
           <nav className="flex items-center gap-1.5 text-xs mb-3" style={{ color: "#9CA3AF" }}>
             <Link href="/" className="hover:text-white transition-colors">Ana Sayfa</Link>
             <ChevronRight size={12} />
-            <span>Tüm Ürünler</span>
+            <span>{featuredOnly ? "Öne Çıkan Ürünler" : "Tüm Ürünler"}</span>
           </nav>
 
           {/* Ana Başlık - Gold yapıldı */}
           <h1 className="text-2xl font-bold" style={{ color: "#C9963F", fontFamily: "'Playfair Display', serif" }}>
-            Tüm Ürünler
+            {featuredOnly ? "Öne Çıkan Ürünler" : "Tüm Ürünler"}
           </h1>
 
       
@@ -110,5 +114,13 @@ export default function ProductsPage() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function ProductsPage() {
+  return (
+    <Suspense fallback={<div className="container mx-auto px-4 py-20 text-center">Yükleniyor...</div>}>
+      <ProductsPageContent />
+    </Suspense>
   );
 }
