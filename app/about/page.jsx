@@ -3,10 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ChevronRight } from "lucide-react";
-import { FaCertificate, FaLeaf, FaHandshake, FaIndustry } from "react-icons/fa";
+import { FaCertificate, FaLeaf, FaHandshake, FaShoppingBasket } from "react-icons/fa";
 
 const values = [
-  { icon: <FaIndustry size={26} />, title: "Özenle Seçilen Ürünler", desc: "Peynir, zeytin, zeytinyağı, tereyağı ve diğer yöresel ürünlerimizi kalite ve lezzet anlayışımıza göre özenle seçiyoruz." },
+  { icon: <FaShoppingBasket size={26} />, title: "Özenle Seçilen Ürünler", desc: "Peynir, zeytin, zeytinyağı, tereyağı ve diğer yöresel ürünlerimizi kalite ve lezzet anlayışımıza göre özenle seçiyoruz." },
   { icon: <FaLeaf size={26} />, title: "Doğal & Katkısız", desc: "Hiçbir ürünümüzde yapay katkı maddesi, koruyucu veya renklendirici kullanılmaz. Sadece doğal hammadde." },
   { icon: <FaCertificate size={26} />, title: "Kalite Güvencesi", desc: "Her üretim partisi gıda güvenliği standartlarına uygundur. Kalitemizden ödün vermeyiz." },
   { icon: <FaHandshake size={26} />, title: "Doğrudan Satış", desc: "Üreticiden temin edilip tüketiciye — aracısız satış sayesinde hem taze hem uygun fiyatlı ürünler kapınıza ulaşır." },
@@ -48,15 +48,25 @@ export default function AboutPage() {
             <div>
               <p className="text-xs uppercase tracking-[0.2em] mb-3 font-bold" style={{ color: "#C9963F" }}>Hikayemiz</p>
               <h2 className="text-3xl font-bold mb-6 leading-tight" style={{ fontFamily: "'Playfair Display', serif", color: "#1A1A1A" }}>
-                Kalitenin Adresi<br />
+                Biga’dan Sofranıza
               </h2>
               <div className="flex flex-col gap-4 text-sm leading-relaxed" style={{ color: "#6B7280" }}>
-                <p><strong style={{ color: "#1A1A1A" }}>Aktaş Şarküteri</strong>, 1994 yılından bu yana Çanakkale'nin Biga ilçesinde faaliyet gösteren bir aile işletmesidir.</p>
-                <p>Çanakkale yöresinin en kaliteli peynirlerini, özenle seçtiğimiz zeytinleri, sızma zeytinyağlarını, çiçek ballarını ve kendi üretimimiz olan İsmail Aktaş markalı sucuk ve tereyağımızla müşterilerimize hizmet veriyoruz.</p>
-             
-                <p>30 yılı aşkın süredir kurduğumuz köklü müşteri ilişkileri en büyük referansımızdır. </p>
-                <p>Artık Türkiye'nin her iline WhatsApp siparişi ve kargo ile ulaşıyoruz.</p>
-                <p>Bizleri tercih eden müşterilerimize teşekkür ederiz.</p>
+                <p><strong style={{ color: "#1A1A1A" }}>Aktaş Şarküteri</strong>, 1994 yılından bu yana Çanakkale’nin Biga ilçesinde faaliyet gösteren bir aile işletmesidir. Kurucumuz İsmail Aktaş’ın başlattığı bu yolculuk, dürüstlük, emek ve müşterilerimize duyduğumuz saygı ilkeleriyle bugün de sürmektedir.</p>
+
+                <h3 className="font-semibold text-base mt-2" style={{ color: "#1A1A1A" }}>Yöremizin lezzetini sofranıza taşıyoruz</h3>
+                <p>Çanakkale’nin bereketli topraklarında üretilen en kaliteli peynirleri, özenle seçtiğimiz zeytinleri, sızma zeytinyağlarını ve çiçek ballarını raflarımızda bir araya getiriyoruz. Bu ürünleri, lezzetini ve kaynağını bildiğimiz üreticilerden temin ediyoruz.</p>
+
+                <h3 className="font-semibold text-base mt-2" style={{ color: "#1A1A1A" }}>Kendi üretimimiz: İsmail Aktaş markası</h3>
+                <p>Tedarik ettiğimiz ürünlerin yanı sıra, kurucumuz İsmail Aktaş’ın adını taşıyan markamızla kendi ürettiğimiz sucuk ve tereyağını sunuyoruz. Geleneksel lezzeti bugünün hijyen ve güven anlayışıyla buluşturuyoruz.</p>
+
+                <h3 className="font-semibold text-base mt-2" style={{ color: "#1A1A1A" }}>Müşterilerimizle kurduğumuz bağ</h3>
+                <p>30 yılı aşkın süredir kurduğumuz köklü müşteri ilişkileri en büyük referansımızdır. Bizi tercih eden her aile, bizim için yalnızca bir müşteri değil, aynı zamanda dostumuzdur.</p>
+
+                <h3 className="font-semibold text-base mt-2" style={{ color: "#1A1A1A" }}>Çanakkale’den Türkiye’nin her iline</h3>
+                <p>Türkiye’nin her ilinden WhatsApp üzerinden sipariş alıyor, ürünlerimizi kargoyla kapınıza kadar ulaştırıyoruz.</p>
+
+                <h3 className="font-semibold text-base mt-2" style={{ color: "#1A1A1A" }}>Teşekkür</h3>
+                <p>Bizi tercih eden tüm müşterilerimize teşekkür ederiz. Sofranıza ve ailenize değer katmaya devam edeceğiz.</p>
               </div>
             </div>
             <div className="relative rounded-3xl overflow-hidden shadow-lg" style={{ aspectRatio: "4/3" }}>

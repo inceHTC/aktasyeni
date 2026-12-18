@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { useMemo } from "react";
+import { useProducts } from "@/context/ProductsContext";
 import { FaFacebook, FaInstagram } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 import { MapPin, Phone, Mail } from "lucide-react";
@@ -16,13 +18,19 @@ const quickLinks = [
   { name: "İade ve İptal Politikası", path: "/iade-politikasi" },
 ];
 
-const featuredCategories = [
-  { name: "Peynir", path: "/kategori/peynir", img: "/assets/img/ezine.jpg" },
-  { name: "Zeytin", path: "/kategori/zeytin", img: "/assets/img/olive2.jpg" },
-  { name: "Tereyağı", path: "/kategori/tereyagi", img: "/assets/img/tereyag.jpg" },
-];
-
 export default function Footer() {
+  const { products } = useProducts();
+  const popularProducts = useMemo(() => {
+    const items = [...products].filter((product) => product.name && product.inStock);
+
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+
+    return items.slice(0, 8);
+  }, [products]);
+
   return (
     <footer style={{ backgroundColor: "#1A1A1A", color: "rgba(255,255,255,0.85)" }}>
       {/* Top Section */}
@@ -118,25 +126,31 @@ export default function Footer() {
               Popüler Ürünler
             </h5>
             <div className="w-9 h-0.5 mb-5 rounded" style={{ backgroundColor: "#C9963F" }} />
-            <div className="flex gap-4 flex-wrap">
-              {featuredCategories.map(({ name, path, img }) => (
-                <Link key={path} href={path} className="group flex flex-col items-center gap-1.5">
+            <div className="grid grid-cols-4 gap-x-3 gap-y-4">
+              {popularProducts.map((product) => (
+                <Link key={product.id} href={`/products/${product.id}`} title={product.name} className="group flex w-16 flex-col items-center gap-1.5">
                   <div
                     className="w-16 h-16 rounded-lg overflow-hidden border-2 transition-all duration-200"
-                    style={{ borderColor: "transparent" }}
+                    style={{ borderColor: "transparent", backgroundColor: "rgba(255,255,255,0.06)" }}
                     onMouseEnter={(e) => (e.currentTarget.style.borderColor = "#C9963F")}
                     onMouseLeave={(e) => (e.currentTarget.style.borderColor = "transparent")}
                   >
-                    <Image
-                      src={img}
-                      alt={name}
-                      width={64}
-                      height={64}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                    />
+                    {product.image ? (
+                      <Image
+                        src={product.image}
+                        alt={product.name}
+                        width={64}
+                        height={64}
+                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-sm font-semibold" style={{ color: "#C9963F" }}>
+                        {product.name.charAt(0)}
+                      </div>
+                    )}
                   </div>
-                  <span className="text-xs" style={{ color: "rgba(255,255,255,0.5)" }}>
-                    {name}
+                  <span className="w-full truncate text-center text-xs" style={{ color: "rgba(255,255,255,0.5)" }}>
+                    {product.name}
                   </span>
                 </Link>
               ))}
