@@ -19,7 +19,7 @@ const DESCRIPTIONS = {
   tereyagi:
     "Doğal yöresel tereyağı online sipariş. Yöresel inek sütünden üretilen, katkısız tereyağı çeşitleri. Aktaş Peynircilik, Biga Çanakkale — Türkiye geneline kargo.",
   sarkuteri:
-    "Doğal sucuk ve şarküteri online sipariş. Kendi üretimimiz, katkısız doğal sucuk ve seçkin şarküteri ürünleri. Aktaş Peynircilik'ten Türkiye geneline kargo.",
+    "Doğal sucuk ve şarküteri online sipariş. Katkısız doğal sucuk ve seçkin şarküteri ürünleri. Aktaş Peynircilik'ten Türkiye geneline kargo.",
   "kuru-gida":
     "Yöresel kuru gıda ve bal online sipariş. Biga'dan süzme ballar, tarhana, erişte, pirinç, mercimek ve mevsim reçelleri. Aktaş Peynircilik — Türkiye geneline kargo.",
 };
