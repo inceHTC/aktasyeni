@@ -196,15 +196,19 @@ export default function HomePage() {
 
       {/* ── Brand Spotlight – dukkan/sunumtabak cinematic ── */}
       <section className="relative overflow-hidden" style={{ height: "420px" }}>
-        <Image
-          src="/assets/img/heroalt.jpg"
-          alt="Aktaş Peynircilik Ürünleri"
-          fill
-          className="object-cover"
-          sizes="(max-width: 768px) 100vw, 100vw"
-          quality={75}
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="none"
           loading="lazy"
-        />
+          poster="/assets/img/hero-poster.jpg"
+          className="absolute inset-0 h-full w-full object-cover"
+          aria-hidden="true"
+        >
+          <source src="/assets/video/video_web.mp4" type="video/mp4" />
+        </video>
         <div
           className="absolute inset-0 flex items-center"
           style={{ background: "linear-gradient(to right, rgba(26,26,26,0.92) 0%, rgba(26,26,26,0.55) 60%, transparent 100%)" }}
